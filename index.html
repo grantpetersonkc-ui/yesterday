@@ -37,7 +37,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:2px solid var(--rule);outline-offset:2px;border-radius:6px}
 .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
-.wrap{max-width:560px;margin:0 auto;padding:0 18px 220px}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px 130px}
 .wrap.noc{padding-bottom:60px}
 .hidden{display:none!important}
 
@@ -95,11 +95,11 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .total{display:inline-block;font-weight:800;font-size:112px;line-height:.9;font-variation-settings:"wdth" 62;letter-spacing:-.02em;margin-top:4px;padding-bottom:10px;border-bottom:6px double var(--rule);min-width:1.2ch}
 .total.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
-.minline{margin-top:12px;font-size:14px;font-weight:600}
+.minline{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--muted)}
 .minline.met{color:var(--rule)}
-.minline .mb{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
-.minline .mb i{display:block;height:100%;background:var(--rule);transition:width .3s}
-.meter{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);margin:16px 0 10px}
+.meterwrap{position:relative;margin:18px 0 8px}
+.meter{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line)}
+.minmark{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--bg)}
 .meter i{display:block;height:100%;transition:width .35s}
 .tally{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
 .tally span{display:inline-flex;align-items:center;gap:6px}
@@ -113,7 +113,12 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .autos{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 6px 0 12px;border-radius:18px;border:1.5px solid var(--line);font-weight:600;font-size:14px}
 .chip .amt{min-width:28px;height:24px;font-size:13px;border-radius:12px;padding:0 6px}
-.chip.done{background:var(--bg);color:var(--muted);text-decoration:line-through}
+.chip.done{background:color-mix(in srgb,var(--rule) 12%,var(--surface));border-color:var(--rule);color:var(--ink)}
+.chip .ck{display:none;width:18px;height:18px;border-radius:50%;background:var(--rule);color:var(--bg);font-size:11px;font-weight:800;place-items:center;margin-left:-4px}
+.chip.done .ck{display:grid}
+.autodone{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;color:var(--rule)}
+.autodone button{color:var(--muted);font-weight:600;font-size:13px}
+#autoCard h3{display:flex;justify-content:space-between}
 .link{color:var(--rule);font-weight:600;font-size:14px;text-align:left}
 
 /* ledger */
@@ -152,6 +157,9 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .tier[aria-pressed="true"][data-v="25"]{background:var(--t25);border-color:var(--t25);color:#fff}
 .tier[aria-pressed="true"][data-v="50"]{background:var(--t50);border-color:var(--t50);color:#fff}
 .tier-hint{font-size:12px;color:var(--muted);margin-top:6px;min-height:17px}
+.composer .tiers,.composer .tier-hint{display:none}
+.composer.open .tiers{display:grid}
+.composer.open .tier-hint{display:block}
 
 /* sheets */
 .scrim{position:fixed;inset:0;background:var(--scrim);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -212,10 +220,12 @@ textarea.field{resize:none;min-height:72px}
 .mtot b{display:block;font-size:24px;font-weight:800;line-height:1;font-variation-settings:"wdth" 65}
 .mtot span{font-size:11px;color:var(--muted)}
 .bs{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.bs li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.bs li{padding:12px 0;border-bottom:1px solid var(--line)}
+.rtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rtag{height:28px;padding:0 11px;border-radius:14px;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--muted)}
+.rtag[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .bs .bt{flex:1;min-width:0;font-size:14px;font-weight:500}
 .bs .bt small{display:block;color:var(--muted);font-weight:400;font-size:12px}
-.bs select{flex:none;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface);padding:0 6px;font-size:13px;max-width:120px}
 .hist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .hist button{width:100%;display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);text-align:left}
 .hist .d{width:96px;flex:none;font-weight:600;font-size:14px}
@@ -233,10 +243,15 @@ textarea.field{resize:none;min-height:72px}
 .ms li{padding:14px 0;border-bottom:1px solid var(--line)}
 .ms .mt{display:flex;justify-content:space-between;gap:10px;font-weight:700}
 .ms .mt span{font-weight:500;color:var(--muted);font-size:13px;white-space:nowrap}
-.ms .sl{display:grid;grid-template-columns:56px 1fr 34px;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--muted)}
-.ms .sl b{color:var(--ink);text-align:right;font-size:17px}
-.ms input[type=range]{width:100%;accent-color:var(--rule)}
-.ms .sl.tg input[type=range]{accent-color:var(--t10)}
+.ms .sl{display:grid;grid-template-columns:50px 1fr;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--muted)}
+.pips{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.pip{height:32px;border-radius:6px;background:var(--line);font-size:11px;font-weight:700;color:var(--muted);padding:0}
+.pip:nth-child(3n){margin-right:3px}
+.pip.on{background:var(--rule);color:var(--bg)}
+.sl.tg .pip.on{background:var(--t10);color:var(--on-t10)}
+.pip.cur{outline:2px solid var(--ink);outline-offset:-2px}
+.backup{display:flex;gap:8px}
+.backup .btn{flex:1}
 .msum{display:flex;gap:10px;margin-top:6px}
 .msum div{flex:1;padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
 .msum b{display:block;font-size:30px;font-weight:800;line-height:1;font-variation-settings:"wdth" 62}
@@ -299,8 +314,8 @@ textarea.field{resize:none;min-height:72px}
     <div class="hero">
       <div class="when" id="when"></div>
       <div class="total num" id="total" aria-live="polite">0</div>
+      <div class="meterwrap" aria-hidden="true"><div class="meter" id="meter"></div><span class="minmark hidden" id="minmark"></span></div>
       <div class="minline" id="minline"></div>
-      <div class="meter" id="meter" aria-hidden="true"></div>
       <div class="tally" id="tally"></div>
       <div class="badges" id="badges"></div>
     </div>
@@ -315,7 +330,7 @@ textarea.field{resize:none;min-height:72px}
   <!-- PROGRESS -->
   <section id="progressView" class="hidden">
     <div class="stats">
-      <div class="stat"><b class="num" id="sStreak">0</b><span>Days in a row at minimum</span></div>
+      <div class="stat"><b class="num" id="sStreak">0</b><span>Min streak</span></div>
       <div class="stat"><b class="num" id="sAvg">0</b><span>7-day avg</span></div>
       <div class="stat"><b class="num" id="sBest">0</b><span>Best day</span></div>
       <div class="stat"><b class="num" id="sCount">0</b><span>Great yesterdays</span></div>
@@ -431,6 +446,11 @@ textarea.field{resize:none;min-height:72px}
     <select id="autoScore" aria-label="Score"><option>1</option><option selected>5</option><option>10</option><option>25</option><option>50</option></select>
     <button class="add" id="autoAdd">Add</button>
   </div>
+  <span class="lbl">Backup</span>
+  <p class="help" style="margin-top:0">Save a copy of all your days, settings, and mindset scores. Import it on a new phone to pick up where you left off.</p>
+  <div class="backup" style="margin-top:10px"><button class="btn ghost" id="exportBtn">Export</button><button class="btn ghost" id="importBtn">Import</button></div>
+  <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+  <p class="help" id="backupMsg" role="status"></p>
   <button class="btn ghost replay" id="replayTut">Replay the tutorial</button>
   <div class="actions"><button class="btn primary" id="setDone">Done</button></div>
 </div>
@@ -468,7 +488,7 @@ textarea.field{resize:none;min-height:72px}
   const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 
   let days=load(LS.days,{}), settings=Object.assign({minimum:10,automatics:[]},load(LS.settings,{})), mindset=load(LS.mindset,{});
-  let db=null, uid=null, current=key(), view="day", addScore=0, editing=null, eScore=0, eResult="", eStar=false, shownTotal=0, quarter=qKey(new Date()), wStars=null;
+  let autosOpen=false, db=null, uid=null, current=key(), view="day", addScore=0, editing=null, eScore=0, eResult="", eStar=false, shownTotal=0, quarter=qKey(new Date()), wStars=null;
 
   function key(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
   function parse(k){const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d);}
@@ -540,7 +560,7 @@ textarea.field{resize:none;min-height:72px}
       if(items(k).length)b.classList.add("has"); if(met(k))b.classList.add("met"); if(t>=50)b.classList.add("big"); if(t>=100)b.classList.add("huge");
       b.append(el("span","w",d.toLocaleDateString(undefined,{weekday:"narrow"})),el("span","n num",d.getDate()),el("span","dot"));
       b.setAttribute("aria-label",d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})+", total "+t);
-      b.onclick=()=>{current=k;render();};
+      b.onclick=()=>{current=k;autosOpen=false;render();};
       box.appendChild(b);
     }
     $("wkNext").disabled=shift(start,7)>today;
@@ -590,15 +610,16 @@ textarea.field{resize:none;min-height:72px}
     $("when").textContent=diff===0?"Today, "+md:diff===1?"Yesterday, "+md:d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
     const t=total(current); animateTotal(t);
     if(celebrate&&!reduce){const n=$("total");n.classList.remove("pop");void n.offsetWidth;n.classList.add("pop");}
-    const m=minimum(), ml=$("minline"); ml.textContent=""; ml.className="minline";
+    const m=minimum(), ml=$("minline"), mk=$("minmark"); ml.className="minline";
+    const scale=Math.max(t,m)||1;
     if(m>0){
       const ok=t>=m; if(ok)ml.classList.add("met");
-      ml.appendChild(document.createTextNode(ok?"Minimum of "+m+" hit":(m-t)+" to your minimum of "+m));
-      const mb=el("span","mb"),i=el("i");i.style.width=Math.min(100,t/m*100)+"%";mb.appendChild(i);ml.appendChild(mb);
-    }
+      ml.textContent=ok?"Minimum of "+m+" hit":(m-t)+" to your minimum of "+m;
+      mk.classList.remove("hidden"); mk.style.left=(m/scale*100)+"%";
+    }else{ml.textContent="";mk.classList.add("hidden");}
     const meter=$("meter"); meter.textContent="";
     const c={}; items(current).forEach(i=>{if(i.score)c[i.score]=(c[i.score]||0)+1;});
-    TIERS.slice().reverse().forEach(tr=>{if(c[tr.v]&&t){const i=el("i");i.style.width=(c[tr.v]*tr.v/t*100)+"%";i.style.background=COLOR[tr.v];meter.appendChild(i);}});
+    TIERS.slice().reverse().forEach(tr=>{if(c[tr.v]&&t){const i=el("i");i.style.width=(c[tr.v]*tr.v/scale*100)+"%";i.style.background=COLOR[tr.v];meter.appendChild(i);}});
     const tally=$("tally"); tally.textContent="";
     const entries=TIERS.slice().reverse().filter(tr=>c[tr.v]);
     if(!entries.length)tally.appendChild(el("span",null,items(current).length?"Tap an entry to score it.":"No points yet."));
@@ -615,16 +636,24 @@ textarea.field{resize:none;min-height:72px}
       const b=el("button","link","Set up routines like sleep or exercise to log in one tap");
       b.onclick=()=>openSheet("setSheet"); box.appendChild(b); return;
     }
+    const doneCount=settings.automatics.filter(a=>items(current).some(i=>i.autoId===a.id)).length;
+    if(doneCount===settings.automatics.length&&!autosOpen){
+      const row=el("div","autodone"), n=settings.automatics.length;
+      row.appendChild(el("span",null,"\u2713 "+(n===1?"Automatic score":"All "+n+" automatic scores")+" logged"));
+      const e=el("button",null,"Edit"); e.onclick=()=>{autosOpen=true;renderAutos();};
+      row.appendChild(e); box.appendChild(row); return;
+    }
     settings.automatics.forEach(a=>{
       const done=items(current).some(i=>i.autoId===a.id);
       const b=el("button","chip"+(done?" done":"")); b.setAttribute("aria-pressed",String(done));
+      b.setAttribute("aria-label",a.text+(done?", logged. Tap to undo":", tap to log"));
       const amt=el("span","amt num",a.score);amt.dataset.v=a.score;
-      b.append(document.createTextNode(a.text),amt);
+      b.append(el("span","ck","\u2713"),document.createTextNode(a.text),amt);
       b.onclick=()=>{
         const list=day(current).items;
         if(done)days[current].items=list.filter(i=>i.autoId!==a.id);
         else list.unshift({id:rid(),text:a.text,score:a.score,autoId:a.id});
-        saveDay(current); render(!done&&a.score>=25);
+        saveDay(current); if(done)autosOpen=true; render(!done&&a.score>=25);
       };
       box.appendChild(b);
     });
@@ -662,10 +691,16 @@ textarea.field{resize:none;min-height:72px}
     document.querySelectorAll("#addTiers .tier").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===addScore)));
     $("addHint").textContent=addScore?addScore+" points: "+LABEL[addScore]:"Pick a score, or add it later.";
   }
+  let keepOpen=false;
+  const comp=$("composer"), ai=$("addInput");
+  ai.addEventListener("focus",()=>comp.classList.add("open"));
+  $("addForm").addEventListener("pointerdown",()=>{keepOpen=true;setTimeout(()=>keepOpen=false,400);});
+  ai.addEventListener("blur",()=>setTimeout(()=>{if(!keepOpen&&!ai.value.trim()&&!addScore&&document.activeElement!==ai)comp.classList.remove("open");},250));
   $("addForm").addEventListener("submit",e=>{
     e.preventDefault(); const v=$("addInput").value.trim(); if(!v)return;
     day(current).items.push({id:rid(),text:v,score:addScore});
     const big=addScore>=25; $("addInput").value=""; addScore=0; syncTiers(); saveDay(current); render(big);
+    if(document.activeElement!==ai)comp.classList.remove("open");
   });
 
   // ---------- sheets
@@ -740,6 +775,46 @@ textarea.field{resize:none;min-height:72px}
   $("autoAdd").onclick=()=>{const t=$("autoText").value.trim();if(!t)return;settings.automatics.push({id:rid(),text:t,score:+$("autoScore").value});$("autoText").value="";saveSettings();renderSettings();};
   $("autoText").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("autoAdd").click();}});
   $("setDone").onclick=closeSheet;
+  function backupMsg(t){$("backupMsg").textContent=t;}
+  $("exportBtn").onclick=async()=>{
+    const data=JSON.stringify({app:"great-yesterdays",version:1,exported:new Date().toISOString(),days,settings,mindset});
+    const name="great-yesterdays-backup-"+key()+".json";
+    try{
+      if(window.claude&&claude.use){
+        const dl=await claude.use("downloads");
+        if(dl){await dl.save({filename:name,data:new Blob([data],{type:"application/json"})});backupMsg("Backup saved.");return;}
+      }
+      const file=new File([data],name,{type:"application/json"});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Great Yesterdays backup"});backupMsg("Backup ready. Choose Save to Files to keep it.");return;}
+      const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();
+      backupMsg("Backup downloaded.");
+    }catch(e){if(e&&(e.name==="AbortError"||e.code==="declined"))backupMsg("Export canceled.");else backupMsg("Couldn't export here. Try opening the app in Safari.");}
+  };
+  $("importBtn").onclick=()=>$("importFile").click();
+  $("importFile").onchange=async e=>{
+    const f=e.target.files&&e.target.files[0]; e.target.value=""; if(!f)return;
+    try{
+      const d=JSON.parse(await f.text());
+      if(!d||d.app!=="great-yesterdays"||typeof d.days!=="object")throw 0;
+      let added=0;
+      Object.keys(d.days).forEach(k=>{
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!Array.isArray(d.days[k]?.items))return;
+        const cur=day(k), ids=new Set(cur.items.map(i=>i.id));
+        d.days[k].items.forEach(i=>{if(i&&i.text&&!ids.has(i.id)){cur.items.push(i);added++;}});
+        if(!cur.feeling&&d.days[k].feeling)cur.feeling=d.days[k].feeling;
+        if(!cur.action&&d.days[k].action)cur.action=d.days[k].action;
+        saveDay(k);
+      });
+      if(d.settings){
+        if(!settings.automatics.length&&Array.isArray(d.settings.automatics))settings.automatics=d.settings.automatics;
+        if(typeof d.settings.minimum==="number")settings.minimum=d.settings.minimum;
+        saveSettings();
+      }
+      if(d.mindset)Object.keys(d.mindset).forEach(q=>{if(!mindset[q])mindset[q]=d.mindset[q];});
+      saveMindset(); renderSettings(); render();
+      backupMsg("Imported "+added+(added===1?" entry.":" entries."));
+    }catch(err){backupMsg("That file isn't a Great Yesterdays backup.");}
+  };
   $("openSettings").onclick=()=>openSheet("setSheet");
 
   // ---------- progress
@@ -768,12 +843,12 @@ textarea.field{resize:none;min-height:72px}
     const bs=$("bs"); bs.textContent="";
     if(!recent.length)bs.appendChild(el("li","help","Scored actions will show up here."));
     recent.forEach(({k,i})=>{
-      const li=el("li"), bt=el("span","bt",i.text);
+      const li=el("li"), bt=el("div","bt",i.text);
       bt.appendChild(el("small",null,parse(k).toLocaleDateString(undefined,{month:"short",day:"numeric"})+", "+i.score+" pts"));
-      const sel=el("select"); sel.setAttribute("aria-label","Result for "+i.text);
-      [["","No result yet"]].concat(RESULTS.map(r=>[r,r])).forEach(([v,t])=>{const o=el("option",null,t);o.value=v;if((i.result||"")===v)o.selected=true;sel.appendChild(o);});
-      sel.onchange=()=>{i.result=sel.value;saveDay(k);renderProgress();};
-      li.append(bt,sel); bs.appendChild(li);
+      const tg=el("div","rtags"); tg.setAttribute("role","group"); tg.setAttribute("aria-label","Result for "+i.text);
+      RESULTS.forEach(r=>{const b=el("button","rtag",r);b.setAttribute("aria-pressed",String(i.result===r));
+        b.onclick=()=>{i.result=i.result===r?"":r;saveDay(k);renderProgress();};tg.appendChild(b);});
+      li.append(bt,tg); bs.appendChild(li);
     });
 
     const ul=$("hist"); ul.textContent="";
@@ -806,12 +881,16 @@ textarea.field{resize:none;min-height:72px}
       li.appendChild(head);
       [["cur","Now"],["tgt","Target"]].forEach(([f,lab])=>{
         const row=el("div","sl"+(f==="tgt"?" tg":"")), v=data[f][n];
-        const r=el("input"); r.type="range"; r.min=1; r.max=12; r.step=1; r.value=v||(f==="tgt"&&cv?cv:6);
-        r.setAttribute("aria-label",name+" "+lab);
-        const out=el("b","num",v||"–");
-        r.oninput=()=>{out.textContent=r.value;};
-        r.onchange=()=>{const m=mindset[quarter]||(mindset[quarter]={cur:{},tgt:{}});m.cur=m.cur||{};m.tgt=m.tgt||{};m[f][n]=+r.value;saveMindset();renderMindset();};
-        row.append(el("span",null,lab),r,out); li.appendChild(row);
+        const pips=el("div","pips"); pips.setAttribute("role","group"); pips.setAttribute("aria-label",name+" "+lab);
+        for(let x=1;x<=12;x++){
+          const b=el("button","pip num",x);
+          if(v&&x<=v)b.classList.add("on"); if(f==="tgt"&&cv===x)b.classList.add("cur");
+          b.setAttribute("aria-pressed",String(v===x)); b.setAttribute("aria-label",lab+" "+x+", "+level(x));
+          b.onclick=()=>{const m=mindset[quarter]||(mindset[quarter]={cur:{},tgt:{}});m.cur=m.cur||{};m.tgt=m.tgt||{};
+            if(m[f][n]===x)delete m[f][n]; else m[f][n]=x; saveMindset();renderMindset();};
+          pips.appendChild(b);
+        }
+        row.append(el("span",null,lab),pips); li.appendChild(row);
       });
       if(prev?.tgt?.[n]){const p=el("div","help","Last quarter's target: "+prev.tgt[n]);li.appendChild(p);}
       ul.appendChild(li);
