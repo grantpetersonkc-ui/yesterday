@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Yesterdays">
@@ -35,7 +35,7 @@
   --on-t1:#E6EFEA; --on-t5:#08130E; --on-t10:#2B1D00; --on-t25:#FFF3DC; --on-t50:#F2C14E; --ring50:#F2C14E; --m50:#F2C14E;
   --gold:#F0B23A; --danger:#F2867E; --scrim:rgba(0,0,0,.6); color-scheme:dark; }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+html{touch-action:manipulation;scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Archivo,system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;min-height:100%}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
 button,input,textarea,select{font:inherit;color:inherit}

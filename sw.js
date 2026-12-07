@@ -1,7 +1,7 @@
 // Great Yesterdays offline support.
 // The page is fetched network-first so updates show up right away; the cache is only a fallback.
 // Your entries are never stored here — they live in the browser's local storage.
-const CACHE = "gy-cache-v1";
+const CACHE = "gy-cache-v2";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
